@@ -1,20 +1,17 @@
 if (location.protocol === "http:" || location.protocol === "https:") {
-  const link = document.querySelector("#soundtrack-link");
+  const player = document.querySelector("#soundtrack-player");
   const template = document.querySelector("#soundtrack-template");
-
-  function playSoundtrack(event) {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+  const note = document.querySelector("#soundtrack-note");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.51) {
       return;
     }
 
-    event.preventDefault();
-    const player = template.content.firstElementChild.cloneNode(true);
-    template.after(player);
-    player.scrollIntoView({ block: "center" });
-    player.focus({ preventScroll: true });
-    link.textContent = "Open on YouTube";
-    link.removeEventListener("click", playSoundtrack);
-  }
+    observer.disconnect();
+    player.append(template.content.cloneNode(true));
+    note.hidden = false;
+  }, { threshold: 0.51 });
 
-  link.addEventListener("click", playSoundtrack);
+  player.hidden = false;
+  observer.observe(player);
 }
