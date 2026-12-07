@@ -7,6 +7,7 @@
   <title>Steven’s Hideout</title>
   <link rel="icon" href="assets/sigil.png" type="image/png">
   <link rel="stylesheet" href="style.css">
+  <script src="soundtrack.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +28,7 @@
         <a href="#about">About me</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
+        <a href="#soundtrack">Soundtrack</a>
       </nav>
     </header>
 
@@ -79,6 +81,25 @@
           <li><a href="https://github.com/Steve524"><span aria-hidden="true">&gt;_</span> GitHub</a></li>
           <li><a href="mailto:stevenortiz577@gmail.com"><span aria-hidden="true">✉</span> Email me</a></li>
         </ul>
+      </section>
+
+      <section class="panel soundtrack" id="soundtrack" aria-labelledby="soundtrack-title">
+        <h2 class="panel-title" id="soundtrack-title">Soundtrack</h2>
+        <div class="soundtrack-body">
+          <div class="soundtrack-controls">
+            <p><cite>Made in Abyss</cite> OST <span>Kevin Penkin</span></p>
+            <a class="button" id="soundtrack-link" href="https://www.youtube.com/watch?v=esLdYpV-CbU" target="_blank" rel="noopener">Play soundtrack</a>
+          </div>
+          <template id="soundtrack-template">
+            <iframe
+              title="Made in Abyss soundtrack on YouTube"
+              width="480" height="270"
+              src="https://www.youtube-nocookie.com/embed/esLdYpV-CbU?autoplay=1&amp;playsinline=1&amp;loop=1&amp;playlist=esLdYpV-CbU"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </template>
+        </div>
       </section>
     </main>
 

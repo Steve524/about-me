@@ -67,13 +67,17 @@ a:hover { color: white; }
 .title-decoration { color: var(--lavender); }
 
 .hero {
+  --copy-shade: linear-gradient(90deg, #120b1bf5 0%, #180e23a8 40%, transparent 65%);
   min-height: 17rem;
   display: flex;
   align-items: center;
   background:
-    linear-gradient(90deg, #120b1bf5 0%, #180e23a8 40%, transparent 65%),
+    var(--copy-shade),
+    radial-gradient(ellipse 47% 53% at 88% 100%, #198e7b9e, #16504761 54%, transparent 100%),
+    radial-gradient(ellipse 24% 20% at 100% 66%, #3cb19b52, transparent 100%),
     url("assets/cavern.webp") 60% 50% / cover no-repeat,
     #1c132b;
+  background-blend-mode: normal, screen, screen, normal;
 }
 
 .hero-copy { padding: 1.5rem clamp(1.25rem, 5vw, 3.25rem); }
@@ -119,7 +123,7 @@ h1 {
 .profile-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.62fr);
-  grid-template-areas: "profile about" "contact projects";
+  grid-template-areas: "profile about" "contact projects" "soundtrack soundtrack";
   gap: .8rem;
   padding: .85rem;
 }
@@ -148,6 +152,7 @@ h1 {
 .about { grid-area: about; }
 .projects { grid-area: projects; }
 .contact { grid-area: contact; }
+.soundtrack { grid-area: soundtrack; }
 
 .profile-body { padding: .85rem; text-align: center; }
 
@@ -242,6 +247,29 @@ h1 {
 
 .contact-list span { width: 1.4rem; text-align: center; }
 
+.soundtrack-body { padding: .75rem .9rem; }
+
+.soundtrack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.25rem;
+}
+
+.soundtrack-controls p { margin: 0; }
+.soundtrack-controls span { display: block; color: var(--muted); font-size: .875rem; }
+
+.soundtrack iframe {
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  min-height: 200px;
+  margin: .75rem auto 0;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 footer {
   display: flex;
   flex-wrap: wrap;
@@ -258,18 +286,16 @@ footer {
   .site { margin-block: 1rem; }
 
   .hero {
+    --copy-shade: linear-gradient(90deg, #120b1bf5 0%, #180e23bd 50%, #180e231a 83%);
     min-height: 14.5rem;
-    background-image:
-      linear-gradient(90deg, #120b1bf5 0%, #180e23bd 50%, #180e231a 83%),
-      url("assets/cavern.webp");
-    background-position: center, 52% center;
+    background-position: center, center, center, 52% center;
   }
 
   .hero p { max-width: 21ch; }
 
   .profile-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "profile" "about" "projects" "contact";
+    grid-template-areas: "profile" "about" "projects" "contact" "soundtrack";
   }
 
   .profile-body {
