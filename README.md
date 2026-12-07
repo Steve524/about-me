@@ -8,7 +8,7 @@ Open `index.html` in a browser. The page runs without a server, a build step, or
 
 ## Make it yours
 
-- Edit the bio, interests, and links in `index.html`.
+- Edit the bio, featured projects, and contact links in `index.html`.
 - Change the colors and layout in `style.css`.
 - Replace the banner and profile art in `assets/`.
 
