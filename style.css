@@ -12,6 +12,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
+  display: flow-root;
+  min-height: 100vh;
   margin: 0;
   background:
     radial-gradient(ellipse at 50% 8%, #321d46a0, transparent 70%),
@@ -117,7 +119,7 @@ h1 {
 .profile-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.62fr);
-  grid-template-areas: "profile about" "contact interests";
+  grid-template-areas: "profile about" "contact projects";
   gap: .8rem;
   padding: .85rem;
 }
@@ -144,7 +146,7 @@ h1 {
 
 .profile { grid-area: profile; }
 .about { grid-area: about; }
-.interests { grid-area: interests; }
+.projects { grid-area: projects; }
 .contact { grid-area: contact; }
 
 .profile-body { padding: .85rem; text-align: center; }
@@ -199,32 +201,36 @@ h1 {
 .button:hover { background: #47345a; }
 .button span, .contact-list span { color: var(--lavender); }
 
-.interest-list, .contact-list { margin: 0; padding: 0; list-style: none; }
-.interest-list { padding: 0 .9rem; }
-
-.interest-list li {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  align-items: center;
-  gap: .75rem;
-  padding-block: .55rem;
+.project-list, .contact-list {
+  margin: 0;
+  list-style: none;
 }
 
-.interest-list li + li, .contact-list li + li { border-top: 1px dashed var(--edge); }
-.interest-list strong, .interest-list div span { display: block; }
-.interest-list div span { color: var(--muted); font-size: .9rem; }
+.project-list { padding: 0 .9rem; }
+.contact-list { padding: .2rem .75rem; }
 
-.interest-icon {
+.project-list li + li, .contact-list li + li { border-top: 1px dashed var(--edge); }
+
+.project-list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .75rem;
+  align-items: start;
+  padding-block: .65rem;
+}
+
+.project-list a { font-weight: 700; overflow-wrap: anywhere; }
+.project-list p { margin: .1rem 0 0; color: var(--muted); font-size: .9rem; }
+
+.project-icon {
   display: grid;
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid var(--edge);
   background: linear-gradient(135deg, #403050, #20152c);
   color: var(--mint);
-  font-size: 1.2rem;
+  font: .875rem/1 var(--mono);
 }
-
-.contact-list { padding: .2rem .75rem; }
 
 .contact-list a {
   display: flex;
@@ -263,7 +269,7 @@ footer {
 
   .profile-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "profile" "about" "interests" "contact";
+    grid-template-areas: "profile" "about" "projects" "contact";
   }
 
   .profile-body {
